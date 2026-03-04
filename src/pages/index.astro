@@ -1,0 +1,424 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Harmony - Self-hosted Federated Chat">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <img src="/logo.png" alt="Harmony" class="logo" width="96" height="96" />
+      <h1>Harmony</h1>
+      <p class="tagline">Self-hosted. Federated. Yours.</p>
+      <p class="subtitle">
+        Discord-like UX meets Matrix-like federation. Run your own instance,
+        connect with others, own your data.
+      </p>
+
+      <div class="download-buttons">
+        <a id="dl-macos" class="btn btn-primary" href="https://github.com/harmonychat-app/harmony/releases" role="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          macOS
+        </a>
+        <a id="dl-windows" class="btn btn-primary" href="https://github.com/harmonychat-app/harmony/releases" role="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12V6.75l8-1.14V12H3zm0 .5h8v6.39l-8-1.14V12.5zM11.5 12V5.51l9.5-1.36V12H11.5zm0 .5H21v7.85l-9.5-1.36V12.5z"/></svg>
+          Windows
+        </a>
+        <a id="dl-linux" class="btn btn-primary" href="https://github.com/harmonychat-app/harmony/releases" role="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c1.85 0 3.55.63 4.9 1.69L14 8.59V7a2 2 0 0 0-4 0v1.59L7.1 5.69A7.96 7.96 0 0 1 12 4zM4 12c0-1.85.63-3.55 1.69-4.9L8.59 10H7a2 2 0 0 0 0 4h1.59l-2.9 2.9A7.96 7.96 0 0 1 4 12zm8 8a7.96 7.96 0 0 1-4.9-1.69L10 15.41V17a2 2 0 0 0 4 0v-1.59l2.9 2.9A7.96 7.96 0 0 1 12 20zm5.31-3.1L14.41 14H17a2 2 0 0 0 0-4h-2.59l2.9-2.9A7.96 7.96 0 0 1 20 12c0 1.85-.63 3.55-1.69 4.9z"/></svg>
+          Linux
+        </a>
+      </div>
+
+      <span id="version-badge" class="version-badge"></span>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <h2>Why Harmony?</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Federation</h3>
+          <p>Connect independent instances together. Share channels, relay messages, and discover servers across the network using the Harmony Federation Protocol.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <h3>Voice & Video</h3>
+          <p>Built-in WebRTC voice and video calls with a Pion-based SFU. Federated audio bridging lets you talk across instances.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Desktop Apps</h3>
+          <p>Native desktop apps for macOS, Windows, and Linux. Tray icon, auto-updates, and built-in TURN server for NAT traversal.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <h3>Self-hosted</h3>
+          <p>One Docker command to deploy. Your data stays on your hardware. No telemetry, no tracking, no third-party dependencies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="tech">
+    <div class="container">
+      <h2>Built With</h2>
+      <div class="tech-list">
+        <span class="tech-tag">Go</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">WebSockets</span>
+        <span class="tech-tag">WebRTC</span>
+        <span class="tech-tag">Docker</span>
+        <span class="tech-tag">ed25519</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quickstart -->
+  <section class="quickstart">
+    <div class="container">
+      <h2>Get Started</h2>
+      <p class="quickstart-subtitle">Deploy your own instance in seconds.</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>Terminal</span>
+          <button class="copy-btn" data-copy="git clone https://github.com/harmonychat-app/harmony && cd harmony && docker compose up -d" aria-label="Copy command">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <pre><code><span class="prompt">$</span> git clone https://github.com/harmonychat-app/harmony<br/><span class="prompt">$</span> cd harmony<br/><span class="prompt">$</span> docker compose up -d</code></pre>
+      </div>
+      <p class="quickstart-note">
+        See the <a href="https://github.com/harmonychat-app/harmony#readme">README</a> for full setup instructions, environment variables, and federation configuration.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/harmonychat-app/harmony">GitHub</a>
+        <a href="https://github.com/harmonychat-app/harmony/blob/main/LICENSE">AGPL-3.0</a>
+        <a href="https://github.com/harmonychat-app/harmony/blob/main/docs/federation-protocol-v1.md">Federation Spec</a>
+        <a href="https://github.com/harmonychat-app/harmony/releases">Releases</a>
+      </div>
+      <p class="footer-copy">Harmony is open-source software.</p>
+    </div>
+  </footer>
+</Layout>
+
+<script src="../scripts/releases.ts"></script>
+
+<script>
+  document.querySelector('.copy-btn')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const text = btn.dataset.copy;
+    if (text) {
+      navigator.clipboard.writeText(text);
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 1500);
+    }
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.15) 0%, transparent 60%);
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .logo {
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* Download buttons */
+  .download-buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .version-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .version-badge.visible {
+    opacity: 1;
+  }
+
+  /* Features */
+  .features {
+    padding: 5rem 1.5rem;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card-icon {
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Tech */
+  .tech {
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .tech-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tech-tag {
+    padding: 0.4rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  /* Quickstart */
+  .quickstart {
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .quickstart-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: -1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .code-block {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .copy-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: color 0.15s;
+  }
+
+  .copy-btn:hover {
+    color: var(--text);
+  }
+
+  .copy-btn.copied {
+    color: var(--green);
+  }
+
+  pre {
+    padding: 1.25rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  .prompt {
+    color: var(--accent);
+    user-select: none;
+    margin-right: 0.5rem;
+  }
+
+  .quickstart-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero {
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    .download-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 240px;
+      justify-content: center;
+    }
+  }
+</style>
